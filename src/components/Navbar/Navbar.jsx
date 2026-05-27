@@ -21,7 +21,6 @@ function Navbar({ onOpenFilter, isFilterOpen, onCloseFilter }) {
     }
   }, [location]);
 
-  // 🔥 FAVORITOS / COLEÇÕES
   if (isSidebarPage) {
     return (
       <>
@@ -61,7 +60,6 @@ function Navbar({ onOpenFilter, isFilterOpen, onCloseFilter }) {
     );
   }
 
-  // 🔥 MENU NORMAL MAPA
   return (
     <>
       {!isOpen && (
