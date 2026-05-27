@@ -1,0 +1,151 @@
+[
+  {
+    "id": 1,
+    "name": "Praia de Camburi",
+    "image": "https://example.com/camburi.jpg",
+    "category": "Praias",
+    "subcategories": ["Surf"],
+    "characteristics": {
+      "nível de onda": "Intermediário"
+    },
+    "coordinates": [-45.65283358092274, -23.7778807921734],
+    "description": "Praia com boa estrutura, ideal para surf e com vida local ativa.",
+    "location": "Camburi"
+  },
+  {
+    "id": 2,
+    "name": "Praia de Camburizinho",
+    "category": "Praias",
+    "subcategories": [],
+    "characteristics": {
+      "mar": "Calmo"
+    },
+    "coordinates": [-45.64354773097582, -23.775891007228903],
+    "description": "Praia menor e mais tranquila, ideal para relaxar.",
+    "location": "Camburizinho"
+  },
+  {
+    "id": 3,
+    "name": "Praia Brava Boiçucanga",
+    "category": "Praias",
+    "subcategories": ["Trilha", "Mirante", "Surf"],
+    "characteristics": {
+      "Nível de surf": "Intermediário"
+    },
+    "coordinates": [-45.61085315524138, -23.797704176289294],
+    "description": "Praia isolada, sem estrutura de barraca, perfeita para quem busca tranquilidade em meio à mata.",
+    "location": "Boiçucanga"
+  },
+  {
+    "id": 4,
+    "name": "Trilha Praia Brava Boiçucanga",
+    "category": "Trilhas",
+    "subcategories": ["Trilha", "Mirante", "Surf", "Aventura"],
+    "characteristics": {
+      "dificuldade": "Moderada",
+      "duracao": "1h30"
+    },
+    "coordinates": [-45.61359042924701, -23.78301293633607],
+    "description": "Trilha íngreme com vista para a Praia Brava, ideal para quem busca contato com a natureza e aventura.",
+    "location": "Boiçucanga"
+  },
+  {
+    "id": 5,
+    "name": "Cachoeiras Ribeirão de Itu",
+    "category": "Trilhas",
+    "subcategories": ["Cachoeira"],
+    "characteristics": {
+      "dificuldade": "Fácil"
+    },
+    "coordinates": [-45.60663689113025, -23.770874145422482],
+    "description": "3 cachoeiras acessíveis com quedas e poços para banho.",
+    "location": "Boiçucanga"
+  },
+  {
+    "id": 6,
+    "name": "Ilha Montão de Trigo",
+    "image": "/images/ilha_montao_de_trigo.webp",
+    "category": "Ilhas",
+    "subcategories": ["Isolado", "Comunidade tradicional caiçara"],
+    "characteristics": {
+      "acesso": "Barco"
+    },
+    "coordinates": [-45.780763259178784, -23.863472090377158],
+    "description": "Ilha isolada com natureza preservada, mar cristalino e uma comunidade tradicional.",
+    "location": "Costa Sul"
+  },
+  {
+    "id": 7,
+    "name": "Praia de Maresias",
+    "category": "Praias",
+    "subcategories": ["Surf"],
+    "characteristics": {
+      "Nível de onda": "Intermediário/Avançado",
+      "Tipo de onda": "Rápida e Tubular"
+    },
+    "coordinates": [-45.56784338168945, -23.791230093737603],
+    "description": "Um dos picos de surf mais conhecidos do Brasil.",
+    "location": "Maresias"
+  },
+  {
+    "id": 8,
+    "name": "Pista de Skate Boiçucanga",
+    "category": "Esportes Radicais",
+    "subcategories": ["Skate", "Aventura"],
+    "characteristics": {
+      "Nível": "Para todos os níveis"
+    },
+    "coordinates": [-45.62992817345871, -23.783537107193087],
+    "description": "Pista pública de skate com obstáculos variados em frente à praia.",
+    "location": "Boiçucanga"
+  },
+  {
+    "id": 9,
+    "name": "Caju",
+    "image": "/images/caju.jpg",
+    "category": "Gastronomia",
+    "subcategories": ["Café", "Saudável"],
+    "characteristics": {
+      "ambiente": "Acolhedor com mesas externas e internas"
+    },
+    "coordinates": [-45.65019486099516, -23.774313578699775],
+    "description": "Restaurante de café da manhã que prega a gastronomia consciente e alimentação saudável.",
+    "location": "Camburi"
+  },
+  {
+    "id": 10,
+    "name": "Praia de Boiçucanga",
+    "category": "Praias",
+    "subcategories": [""],
+    "characteristics": {
+      "tipo": "Praia"
+    },
+    "coordinates": [-45.63014604625312, -23.784045390567254],
+    "description": "Praia de tombo com areia fofa e águas claras, por do sol mais bonito da região.",
+    "location": "Boiçucanga"
+  },
+  {
+    "id": 11,
+    "name": "Locals Only Beer Spot",
+    "category": "Bares",
+    "subcategories": ["Cervejaria"],
+    "characteristics": {
+      "ambiente": "Relaxado"
+    },
+    "coordinates": [-45.62787153298427, -23.78420247298948],
+    "description": "Cervejas artesanais beira-mar. Toda terça-feira tem promoções e música ao vivo.",
+    "location": "Boiçucanga"
+  },
+  {
+    "id": 12,
+    "name": "Mirante de Boiçucanga",
+    "category": "Mirantes",
+    "subcategories": ["Mirante", "Vista", "Trilha"],
+    "characteristics": {
+      "ambiente": "O lugar perfeito para relaxar e apreciar a vista."
+    },
+    "coordinates": [-45.63845588667426, -23.781884245657864],
+    "description": "Mirante com vista panorâmica da Praia de Boiçucanga, ideal para fotos e contemplação.",
+    "location": "Boiçucanga"
+  }
+]

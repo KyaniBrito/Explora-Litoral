@@ -1,0 +1,61 @@
+.collections-page {
+  display: flex;
+  height: 100vh;
+}
+
+.collections-sidebar {
+  width: 40%;
+  overflow-y: auto;
+  padding: 32px;
+  background: #f8f8f8;
+}
+
+.collections-map {
+  width: 60%;
+  position: relative;
+}
+
+.collections-title {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.collections-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.collection-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.collection-card:hover {
+  transform: translateY(-2px);
+}
+
+.collection-card h2 {
+  margin-bottom: 8px;
+}
+
+.collection-preview {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.collection-preview img {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.collections-empty {
+  opacity: 0.7;
+}

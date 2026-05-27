@@ -1,0 +1,69 @@
+.card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  width: 320px;
+  max-width: 340px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  z-index: 20;
+}
+
+.card__image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card__content {
+  padding: 16px;
+}
+
+.card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.card__favorite {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.card__favorite img {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.2s ease;
+}
+
+.card__favorite:hover img {
+  transform: scale(1.1);
+}
+
+.card__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.card__description {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: #444;
+}

@@ -1,0 +1,94 @@
+.save-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+.save-modal {
+  position: relative;
+
+  width: 360px;
+  max-height: 80vh;
+
+  overflow-y: auto;
+
+  background: white;
+  border-radius: 24px;
+
+  padding: 24px;
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.save-modal h2 {
+  margin-bottom: 20px;
+}
+
+.save-modal__close {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  border: none;
+  background: none;
+
+  cursor: pointer;
+}
+
+.save-modal__collections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-bottom: 24px;
+}
+
+.save-modal__collection {
+  padding: 14px;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+
+  background: #fafafa;
+
+  cursor: pointer;
+  text-align: left;
+
+  transition: 0.2s;
+}
+
+.save-modal__collection:hover {
+  background: #f0f0f0;
+}
+
+.save-modal__create {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.save-modal__create input {
+  padding: 12px;
+
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.save-modal__create button {
+  padding: 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: black;
+  color: white;
+
+  cursor: pointer;
+}
