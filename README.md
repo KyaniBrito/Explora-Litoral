@@ -141,21 +141,13 @@ npm run dev
 
 A aplicação estará disponível em:
 
-```text
 http://localhost:5173
-```
 
 ## Build de Produção
 
 ```bash
 npm run build
 ```
-
-## Deploy
-
-A aplicação está disponível em:
-
-[LINK_DO_VERCEL]
 
 ## Desenvolvido por
 
