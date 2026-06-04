@@ -1,30 +1,32 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
-import MapPage from "../pages/MapPage";
-import FavoritePage from "../pages/FavoritePage";
-import Navbar from "../components/Navbar/Navbar";
-import CollectionsPage from "../pages/CollectionsPage";
-import Filter from "./Filter/Filter";
+import { useState } from "react";
+import {
+  CATEGORIES,
+  FAVORITES_STORAGE_KEY,
+  COLLECTIONS_STORAGE_KEY,
+} from "./utils/constants";
+import MapPage from "./pages/MapPage";
+import FavoritePage from "./pages/FavoritePage";
+import Navbar from "./components/Navbar/Navbar";
+import CollectionsPage from "./pages/CollectionsPage";
+import Filter from "./components/Filter/Filter";
 
 function App() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const [filters, setFilters] = useState([]);
 
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState(() => {
+    const saved = localStorage.getItem(FAVORITES_STORAGE_KEY);
 
-  const [collections, setCollections] = useState([]);
+    return saved ? JSON.parse(saved) : [];
+  });
 
-  const categories = [
-    "Praias",
-    "Gastronomia",
-    "Trilhas",
-    "Cachoeiras",
-    "Ilhas",
-    "Esportes Radicais",
-    "Bares",
-    "Mirantes",
-  ];
+  const [collections, setCollections] = useState(() => {
+    const saved = localStorage.getItem(COLLECTIONS_STORAGE_KEY);
+
+    return saved ? JSON.parse(saved) : [];
+  });
 
   function toggleFilter(category) {
     setFilters((prev) =>
@@ -34,39 +36,13 @@ function App() {
     );
   }
 
-  useEffect(() => {
-    const saved = localStorage.getItem("favorites");
-
-    if (saved) {
-      setFavorites(JSON.parse(saved));
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }, [favorites]);
-
-  useEffect(() => {
-    const savedCollections = localStorage.getItem("collections");
-
-    if (savedCollections) {
-      setCollections(JSON.parse(savedCollections));
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("collections", JSON.stringify(collections));
-  }, [collections]);
-
   function toggleFavorite(point) {
     setFavorites((prev) => {
-      const exists = prev.find((item) => item.id === point.id);
+      const exists = prev.some((item) => item.id === point.id);
 
-      if (exists) {
-        return prev.filter((item) => item.id !== point.id);
-      } else {
-        return [...prev, point];
-      }
+      return exists
+        ? prev.filter((item) => item.id !== point.id)
+        : [...prev, point];
     });
   }
 
@@ -105,7 +81,7 @@ function App() {
     );
   }
 
-  function removeFromCollection(collectionId, pointId) {
+  function removePlaceFromCollection(collectionId, pointId) {
     setCollections((prev) =>
       prev.map((collection) => {
         if (collection.id !== collectionId) {
@@ -120,7 +96,7 @@ function App() {
     );
   }
 
-  function removeFromCollections(pointId) {
+  function removePlaceFromAllCollections(pointId) {
     setCollections((prev) =>
       prev.map((collection) => ({
         ...collection,
@@ -147,20 +123,7 @@ function App() {
               collections={collections}
               createCollection={createCollection}
               saveToCollection={saveToCollection}
-              removeFromCollections={removeFromCollections}
-            />
-          }
-        />
-        <Route
-          path="/mapa"
-          element={
-            <MapPage
-              filters={filters}
-              favorites={favorites}
-              onToggleFavorite={toggleFavorite}
-              collections={collections}
-              createCollection={createCollection}
-              saveToCollection={saveToCollection}
+              removePlaceFromAllCollections={removePlaceFromAllCollections}
             />
           }
         />
@@ -178,14 +141,14 @@ function App() {
           element={
             <CollectionsPage
               collections={collections}
-              removeFromCollection={removeFromCollection}
+              removePlaceFromCollection={removePlaceFromCollection}
             />
           }
         />
       </Routes>
       {isFilterOpen && (
         <Filter
-          categories={categories}
+          categories={CATEGORIES}
           filters={filters}
           onToggle={toggleFilter}
           onClose={() => setIsFilterOpen(false)}

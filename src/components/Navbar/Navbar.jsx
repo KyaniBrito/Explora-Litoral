@@ -8,50 +8,78 @@ function Navbar({ onOpenFilter, isFilterOpen, onCloseFilter }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const isSidebarPage =
-    location.pathname === "/favoritos" || location.pathname === "/colecoes";
+  const sidebarRoutes = ["/favoritos", "/colecoes"];
 
-  function handleClose() {
+  const isSidebarPage = sidebarRoutes.includes(location.pathname);
+
+  function handleCloseMenu() {
     setIsOpen(false);
+  }
+
+  function handleOpenMenu() {
+    if (isFilterOpen) {
+      onCloseFilter();
+    }
+
+    setIsOpen(true);
+  }
+
+  function handleBackToMap() {
+    navigate("/", {
+      state: {
+        openMenu: true,
+      },
+    });
+  }
+
+  function handleOpenFilters() {
+    handleCloseMenu();
+    onOpenFilter();
   }
 
   useEffect(() => {
     if (location.state?.openMenu) {
       setIsOpen(true);
+
+      navigate(location.pathname, {
+        replace: true,
+        state: {},
+      });
     }
-  }, [location]);
+  }, [location, navigate]);
 
   if (isSidebarPage) {
     return (
       <>
         {!isOpen && (
           <button
+            type="button"
             className="navbar__back"
-            onClick={() =>
-              navigate("/", {
-                state: { openMenu: true },
-              })
-            }
+            onClick={handleBackToMap}
+            aria-label="Voltar ao mapa"
           >
             ←
           </button>
         )}
 
-        {isOpen && (
-          <div className="menu-overlay" onClick={() => setIsOpen(false)} />
-        )}
+        {isOpen && <div className="menu-overlay" onClick={handleCloseMenu} />}
 
         <div className={`menu ${isOpen ? "open" : ""}`}>
-          <button className="close-button" onClick={() => setIsOpen(false)}>
+          <button
+            type="button"
+            className="close-button"
+            onClick={handleCloseMenu}
+            aria-label="Fechar menu"
+          >
             ✕
           </button>
 
           <nav className="menu__nav">
-            <Link to="/favoritos" onClick={handleClose}>
+            <Link to="/favoritos" onClick={handleCloseMenu}>
               Favoritos
             </Link>
 
-            <Link to="/colecoes" onClick={handleClose}>
+            <Link to="/colecoes" onClick={handleCloseMenu}>
               Coleções
             </Link>
           </nav>
@@ -64,44 +92,37 @@ function Navbar({ onOpenFilter, isFilterOpen, onCloseFilter }) {
     <>
       {!isOpen && (
         <button
+          type="button"
           className="menu-button"
-          onClick={() => {
-            if (isFilterOpen) {
-              onCloseFilter();
-              setIsOpen(true);
-            } else {
-              setIsOpen(true);
-            }
-          }}
+          onClick={handleOpenMenu}
+          aria-label="Abrir menu"
         >
           {isFilterOpen ? "←" : "☰"}
         </button>
       )}
 
-      {isOpen && (
-        <div className="menu-overlay" onClick={() => setIsOpen(false)} />
-      )}
+      {isOpen && <div className="menu-overlay" onClick={handleCloseMenu} />}
 
       <div className={`menu ${isOpen ? "open" : ""}`}>
-        <button className="close-button" onClick={() => setIsOpen(false)}>
+        <button
+          type="button"
+          className="close-button"
+          onClick={handleCloseMenu}
+          aria-label="Fechar menu"
+        >
           ✕
         </button>
 
         <nav className="menu__nav">
-          <Link to="/favoritos" onClick={handleClose}>
+          <Link to="/favoritos" onClick={handleCloseMenu}>
             Favoritos
           </Link>
 
-          <Link to="/colecoes" onClick={handleClose}>
+          <Link to="/colecoes" onClick={handleCloseMenu}>
             Coleções
           </Link>
 
-          <button
-            onClick={() => {
-              handleClose();
-              onOpenFilter();
-            }}
-          >
+          <button type="button" onClick={handleOpenFilters}>
             Filtrar interesses
           </button>
         </nav>

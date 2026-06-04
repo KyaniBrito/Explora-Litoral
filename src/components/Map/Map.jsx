@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import mapboxgl from "mapbox-gl";
 import "./Map.css";
+import {
+  MAP_CENTER,
+  MAP_ZOOM,
+  MAP_STYLE,
+  INTRO_STORAGE_KEY,
+} from "../../utils/constants";
 import Card from "../Card/Card";
 import heartPin from "../../assets/icons/heartPin.svg";
+import { getPoints } from "../../utils/api";
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN;
 
@@ -17,7 +24,7 @@ function Map({
   saveToCollection,
   markerVariant = "default",
   redirectToHome = false,
-  removeFromCollections,
+  removePlaceFromAllCollections,
 }) {
   const mapContainer = useRef(null);
   const map = useRef(null);
@@ -25,7 +32,8 @@ function Map({
   const location = useLocation();
 
   const [points, setPoints] = useState([]);
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
   const [selectedPoint, setSelectedPoint] = useState(null);
 
   const filteredPoints =
@@ -35,14 +43,22 @@ function Map({
 
   const visiblePoints = favoritesOnly ?? filteredPoints;
 
+  const [isIntroOpen, setIsIntroOpen] = useState(
+    () => !localStorage.getItem(INTRO_STORAGE_KEY),
+  );
+
   useEffect(() => {
-    fetch("/data/points.json")
-      .then((res) => res.json())
+    getPoints()
       .then((data) => {
         setPoints(data);
       })
       .catch((err) => {
         console.error("Erro ao carregar dados:", err);
+
+        setError("Não foi possível carregar os lugares.");
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
   }, []);
 
@@ -89,7 +105,7 @@ function Map({
         });
       });
     });
-  }, [visiblePoints, favorites]);
+  }, [visiblePoints, favorites, markerVariant, redirectToHome, navigate]);
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -97,18 +113,15 @@ function Map({
 
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
-      style: "mapbox://styles/mapbox/streets-v11",
-      center: [-45.63857608163475, -23.776110870706304],
-      zoom: 11,
+      style: MAP_STYLE,
+      center: MAP_CENTER,
+      zoom: MAP_ZOOM,
     });
-  }, []);
 
-  useEffect(() => {
-    const seen = localStorage.getItem("introSeen");
-
-    if (!seen) {
-      setIsIntroOpen(true);
-    }
+    return () => {
+      map.current?.remove();
+      map.current = null;
+    };
   }, []);
 
   useEffect(() => {
@@ -127,12 +140,28 @@ function Map({
   }, [location]);
 
   return (
-    <div className="map-wrapper">
-      <div ref={mapContainer} className="map" />
+    <main className="map-wrapper">
+      <section
+        ref={mapContainer}
+        className="map"
+        aria-label="Mapa interativo do Litoral Explorer"
+      />
+
+      {isLoading && (
+        <div className="loader" role="status" aria-label="Carregando mapa">
+          <div className="loader-spinner"></div>
+        </div>
+      )}
+
+      {error && (
+        <section className="error-message">
+          <p>{error}</p>
+        </section>
+      )}
 
       {isIntroOpen && (
         <div className="intro-overlay">
-          <div className="intro-modal">
+          <section className="intro-modal" role="dialog" aria-modal="true">
             <h2>Litoral Explorer</h2>
 
             <p>
@@ -141,14 +170,15 @@ function Map({
             </p>
 
             <button
+              type="button"
               onClick={() => {
-                localStorage.setItem("introSeen", "true");
+                localStorage.setItem(INTRO_STORAGE_KEY, "true");
                 setIsIntroOpen(false);
               }}
             >
               Explorar mapa
             </button>
-          </div>
+          </section>
         </div>
       )}
 
@@ -161,10 +191,10 @@ function Map({
           collections={collections}
           createCollection={createCollection}
           saveToCollection={saveToCollection}
-          removeFromCollections={removeFromCollections}
+          removePlaceFromAllCollections={removePlaceFromAllCollections}
         />
       )}
-    </div>
+    </main>
   );
 }
 

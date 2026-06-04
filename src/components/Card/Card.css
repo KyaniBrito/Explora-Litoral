@@ -19,6 +19,7 @@
 
 .card__content {
   padding: 16px;
+  font-size: 15px;
 }
 
 .card__header {
@@ -29,7 +30,7 @@
 }
 
 .card__title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
 }
 
@@ -49,6 +50,22 @@
   transform: scale(1.1);
 }
 
+.card__save {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.card__save img {
+  width: 25px;
+  height: 25px;
+  transition: transform 0.2s ease;
+}
+
+.card__save:hover img {
+  transform: scale(1.1);
+}
+
 .card__close {
   position: absolute;
   top: 12px;
@@ -62,7 +79,7 @@
 }
 
 .card__description {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   margin-bottom: 12px;
   color: #444;

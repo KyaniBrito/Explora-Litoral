@@ -2,19 +2,19 @@
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
-  src: url(".././src/assets/Inter-Regular.woff2") format("woff2");
+  src: url("./Inter-Regular.woff2") format("woff2");
 }
 
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 500;
-  src: url(".././src/assets/InterDisplay-Medium.woff2") format("woff2");
+  src: url("./InterDisplay-Medium.woff2") format("woff2");
 }
 
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 900;
-  src: url(".././src/assets/Inter-ExtraBold.woff2") format("woff2");
+  src: url("./Inter-ExtraBold.woff2") format("woff2");
 }

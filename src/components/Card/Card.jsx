@@ -15,7 +15,7 @@ function Card({
   collections,
   createCollection,
   saveToCollection,
-  removeFromCollections,
+  removePlaceFromAllCollections,
 }) {
   const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
 
@@ -28,7 +28,12 @@ function Card({
   return (
     <>
       <div className="card">
-        <button className="card__close" onClick={onClose}>
+        <button
+          type="button"
+          className="card__close"
+          aria-label="Fechar cartão"
+          onClick={onClose}
+        >
           ✕
         </button>
 
@@ -36,23 +41,34 @@ function Card({
           <img src={point.image} alt={point.name} className="card__image" />
         )}
 
-        <div className="card__content">
-          <div className="card__header">
+        <section className="card__content">
+          <header className="card__header">
             <h2 className="card__title">{point.name}</h2>
 
-            <div className="card__actions">
+            <nav className="card__actions">
               <button
+                type="button"
                 className="card__favorite"
+                aria-label={
+                  isFavorite
+                    ? "Remover dos favoritos"
+                    : "Adicionar aos favoritos"
+                }
                 onClick={() => onToggleFavorite(point)}
               >
                 <img
                   src={isFavorite ? likeButtonActive : likeButton}
-                  alt="Favoritar"
+                  alt=""
+                  aria-hidden="true"
                 />
               </button>
 
               <button
+                type="button"
                 className="card__save"
+                aria-label={
+                  isSaved ? "Remover das coleções" : "Salvar em coleção"
+                }
                 onClick={() => {
                   if (isSaved) {
                     setIsConfirmOpen(true);
@@ -61,33 +77,31 @@ function Card({
                   }
                 }}
               >
-                <img src={isSaved ? bookMarkActive : bookMark} alt="Salvar" />
+                <img
+                  src={isSaved ? bookMarkActive : bookMark}
+                  alt=""
+                  aria-hidden="true"
+                />
               </button>
-            </div>
-          </div>
+            </nav>
+          </header>
 
           <p className="card__description">{point.description}</p>
 
-          <p>
+          <p className="card__category">
             <strong>Categoria:</strong> {point.category}
           </p>
 
-          {point.subcategories?.length > 0 && (
-            <p>
-              <strong>Subcategorias:</strong> {point.subcategories.join(", ")}
-            </p>
-          )}
-
           {point.characteristics && (
-            <div className="card__details">
+            <section className="card__details">
               {Object.entries(point.characteristics).map(([key, value]) => (
                 <p key={key}>
                   <strong>{key}:</strong> {value}
                 </p>
               ))}
-            </div>
+            </section>
           )}
-        </div>
+        </section>
       </div>
 
       {isSaveModalOpen && (
@@ -104,7 +118,7 @@ function Card({
         <ConfirmModal
           onClose={() => setIsConfirmOpen(false)}
           onConfirm={() => {
-            removeFromCollections(point.id);
+            removePlaceFromAllCollections(point.id);
 
             setIsConfirmOpen(false);
           }}

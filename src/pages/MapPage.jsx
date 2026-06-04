@@ -7,7 +7,7 @@ function MapPage({
   collections,
   createCollection,
   saveToCollection,
-  removeFromCollections,
+  removePlaceFromAllCollections,
 }) {
   return (
     <Map
@@ -17,7 +17,7 @@ function MapPage({
       collections={collections}
       createCollection={createCollection}
       saveToCollection={saveToCollection}
-      removeFromCollections={removeFromCollections}
+      removePlaceFromAllCollections={removePlaceFromAllCollections}
     />
   );
 }
