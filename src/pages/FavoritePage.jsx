@@ -11,7 +11,7 @@ function FavoritePage({ favorites, onToggleFavorite }) {
         <h1 className="favorites__title">Seus favoritos</h1>
 
         {favorites.length === 0 ? (
-          <p className="favorites__empty">Nenhum lugar salvo ainda 🌿</p>
+          <p className="favorites__empty">Nenhum lugar salvo ainda</p>
         ) : (
           <ul className="favorites__grid">
             {favorites.map((point) => (
