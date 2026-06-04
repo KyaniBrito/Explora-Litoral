@@ -113,7 +113,7 @@ O projeto foi desenvolvido com foco em uma primeira versão funcional (MVP), mas
 - Comentários e dicas.
 - Recomendações e parcerias com o comércio local.
 
-## 🚀 Como Executar o Projeto
+## Como Executar o Projeto
 
 ### Clone o repositório
 
@@ -145,19 +145,19 @@ A aplicação estará disponível em:
 http://localhost:5173
 ```
 
-## 🔧 Build de Produção
+## Build de Produção
 
 ```bash
 npm run build
 ```
 
-## 🌐 Deploy
+## Deploy
 
 A aplicação está disponível em:
 
 [LINK_DO_VERCEL]
 
-## 👩‍💻 Desenvolvido por
+## Desenvolvido por
 
 Kyani Magalhães
 
