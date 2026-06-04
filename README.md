@@ -67,7 +67,7 @@ O projeto foi desenvolvido com foco em uma primeira versão funcional (MVP), mas
 3. Faixa etária
 4. Interesses selecionados
 5. Condições climáticas
-6. Exemplos:
+   Exemplos:
    "Roteiro romântico de fim de semana"
    "Dia de praia com crianças"
    "3 dias focados em trilhas e cachoeiras"
